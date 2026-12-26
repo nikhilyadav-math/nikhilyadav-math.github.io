@@ -99,3 +99,33 @@ onScreen.observe(canvas);
 addEventListener("resize", resize);
 resize();
 step();
+
+// Open gallery photos full size, with buttons and arrow keys to move through the activity
+const viewer = document.getElementById("viewer");
+let set = [], at = 0;
+function show(i) {
+  at = (i + set.length) % set.length;
+  const small = set[at].querySelector("img");
+  const big = viewer.querySelector("img");
+  big.src = set[at].href;
+  big.alt = small.alt;
+  viewer.querySelector("figcaption").textContent =
+    `${set[at].textContent.trim()} (${at + 1} of ${set.length})`;
+}
+document.getElementById("gallery").addEventListener("click", e => {
+  const link = e.target.closest(".mosaic a");
+  if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  set = [...link.parentElement.children];
+  show(set.indexOf(link));
+  viewer.showModal();
+});
+viewer.querySelector(".prev").addEventListener("click", () => show(at - 1));
+viewer.querySelector(".next-photo").addEventListener("click", () => show(at + 1));
+viewer.addEventListener("click", e => {
+  if (!e.target.closest("button:not(.close), img, figcaption")) viewer.close();
+});
+viewer.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") show(at - 1);
+  if (e.key === "ArrowRight") show(at + 1);
+});

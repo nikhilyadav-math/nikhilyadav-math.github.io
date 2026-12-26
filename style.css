@@ -88,13 +88,28 @@ summary::-webkit-details-marker{display:none}
 .job{padding:12px 16px;border-left:4px solid var(--slate);border-radius:4px;background:#f8f9fc;color:#2f3b46}
 .job p+p{font-size:13px;color:#5a5a5a}
 
-/* Photos: three to a row */
-.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
-figure{margin:0}
-figure a{display:block;overflow:hidden;border-radius:8px}
-figure img{display:block;width:100%;height:250px;object-fit:cover;transition:transform .4s}
-figure a:hover img{transform:scale(1.05)}
-figcaption{margin-top:20px;color:#6b6b6b;font-size:12px;letter-spacing:2px;line-height:1.8;text-align:center;text-transform:uppercase}
+/* Gallery: a mosaic of photos for each activity */
+.group+.group{margin-top:44px}
+.group>p{font-size:14px;margin-bottom:14px}
+.mosaic{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px}
+.mosaic a{position:relative;overflow:hidden;border-radius:8px;background:var(--grey)}
+.mosaic a:first-child{grid-column:span 2;grid-row:span 2}
+.n2 a:first-child,.n2 a{grid-column:span 2;grid-row:span 1}
+.n3 a:not(:first-child){grid-column:span 2}
+.n4 a:nth-child(2){grid-column:span 2}
+.n2{grid-auto-rows:260px}
+.mosaic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.mosaic a:hover img{transform:scale(1.05)}
+.mosaic span{position:absolute;inset:auto 0 0;padding:34px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:13px;font-weight:500;line-height:1.35}
+
+/* Full-size photo */
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,18,26,.94);color:#fff}
+dialog figure{margin:0;height:100%;padding:56px 64px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+dialog img{max-width:100%;max-height:calc(100% - 44px);object-fit:contain}
+dialog figcaption{font-size:15px;text-align:center}
+dialog button{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:30px/1 Arial,sans-serif;cursor:pointer}
+dialog button:hover{background:rgba(255,255,255,.32)}
+.close{top:8px;right:8px}.prev{left:8px;top:calc(50% - 24px)}.next-photo{right:8px;top:calc(50% - 24px)}
 
 /* Sections slide in as they are reached (site.js adds "wait", then removes it) */
 .slide{transition:opacity .8s,transform .8s}
@@ -123,8 +138,14 @@ figcaption{margin-top:20px;color:#6b6b6b;font-size:12px;letter-spacing:2px;line-
   .next{margin-top:12px}
   .columns{grid-template-columns:minmax(0,1fr)}
   .text{text-align:left}
-  .photos{grid-template-columns:minmax(0,1fr)}
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}
+  .mosaic a,.n2 a,.n2 a:first-child,.n3 a:not(:first-child),.n4 a:nth-child(n+2){grid-column:span 1;grid-row:span 1}
+  .n3 a:first-child,.n4 a:first-child{grid-column:span 2;grid-row:span 1}
+  .n3 a:first-child,.n4 a:first-child,.n4 a:nth-child(4){grid-column:span 2}
+  .n2{grid-auto-rows:200px}
+  dialog figure{padding:60px 10px 70px}
+  .prev,.next-photo{top:auto;bottom:10px}.prev{left:calc(50% - 60px)}.next-photo{right:calc(50% - 60px)}
   .timeline{padding-left:52px}.timeline::before{left:18px}.timeline::after{left:0}.cap{left:-52px}
   .timeline details{padding:18px 14px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}aside,#up,.slide,figure img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}aside,#up,.slide,.mosaic img{transition:none}}

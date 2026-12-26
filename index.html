@@ -32,7 +32,7 @@
     <a href="#education">Education</a>
     <a href="#publications">Publications</a>
     <a href="#experiences">Experiences</a>
-    <a href="#gallery" hidden>Gallery</a>
+    <a href="#gallery">Gallery</a>
   </nav>
   <p class="social"><a href="https://github.com/nikhilyadav-math" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></p>
   <p class="copy">© 2026 <a href="#top">Nikhil Yadav</a></p>
@@ -140,14 +140,64 @@
   <div class="job"><p><b>Marketing intern</b> (2024) - The Wordings Publication House</p><p>Ten-day internship at the World Book Fair, Pragati Maidan, New Delhi.</p></div>
 </section>
 
-<!-- Gallery: add one <figure> for each photo, then delete the word "hidden" here and in the menu.
-     <figure><a href="gallery/name.jpg"><img src="gallery/name.jpg" alt="What the photo shows"></a><figcaption>Caption</figcaption></figure> -->
-<section id="gallery" hidden>
+<!-- Gallery: one "group" for each activity. The mosaic class n2, n3 or n4 is the number of photos in it. -->
+<section id="gallery">
   <h2>Moments Captured</h2>
-  <div class="photos">
+  <div class="group">
+    <h3 class="kind">Science visits</h3>
+    <p>Labs, exhibits and growing systems.</p>
+    <div class="mosaic n3">
+      <a href="gallery/csio-chandigarh.jpg"><img src="gallery/csio-chandigarh-small.jpg" width="900" height="675" alt="Students behind a University of Delhi SPIE student chapter banner at the gate of the Central Scientific Instruments Organisation" style="object-position:50% 60%" loading="lazy"><span>CSIR–CSIO, Chandigarh, with the SPIE student chapter</span></a>
+      <a href="gallery/space-exhibit.jpg"><img src="gallery/space-exhibit-small.jpg" width="675" height="900" alt="Nikhil pointing at India on a large glowing globe in a space exhibit" style="object-position:40% 66%" loading="lazy"><span>At a space exhibit</span></a>
+      <a href="gallery/hydroponics.jpg"><img src="gallery/hydroponics-small.jpg" width="506" height="900" alt="Nikhil in front of a hydroponics greenhouse at an agri-based skill centre" style="object-position:50% 52%" loading="lazy"><span>At a hydroponics unit</span></a>
+    </div>
+  </div>
+  <div class="group">
+    <h3 class="kind">College events</h3>
+    <p>Workshops, presentations and teams.</p>
+    <div class="mosaic n4">
+      <a href="gallery/college-event.jpg"><img src="gallery/college-event-small.jpg" width="900" height="600" alt="Students and teachers standing together in a classroom, some holding certificates" style="object-position:50% 45%" loading="lazy"><span>With students and teachers at a college event</span></a>
+      <a href="gallery/laptop.jpg"><img src="gallery/laptop-small.jpg" width="900" height="597" alt="Nikhil thinking in front of a laptop in a classroom" style="object-position:50% 30%" loading="lazy"><span>Working through a problem</span></a>
+      <a href="gallery/presentation.jpg"><img src="gallery/presentation-small.jpg" width="900" height="709" alt="Nikhil watching a presentation beside an open laptop" style="object-position:35% 40%" loading="lazy"><span>During a presentation</span></a>
+      <a href="gallery/team-on-stage.jpg"><img src="gallery/team-on-stage-small.jpg" width="900" height="600" alt="A group of students in black T-shirts and caps posing on a stage" style="object-position:50% 60%" loading="lazy"><span>The team on stage</span></a>
+    </div>
+  </div>
+  <div class="group">
+    <h3 class="kind">Travel</h3>
+    <p>Mountains, snow and old buildings.</p>
+    <div class="mosaic n4">
+      <a href="gallery/mountain-ride.jpg"><img src="gallery/mountain-ride-small.jpg" width="675" height="900" alt="Nikhil holding a motorcycle helmet with snowy peaks behind" style="object-position:50% 55%" loading="lazy"><span>A ride in the mountains</span></a>
+      <a href="gallery/snowman.jpg"><img src="gallery/snowman-small.jpg" width="675" height="900" alt="Nikhil crouching in deep snow beside a snowman under an umbrella" style="object-position:50% 50%" loading="lazy"><span>A snowman and an umbrella</span></a>
+      <a href="gallery/forest-research-institute.jpg"><img src="gallery/forest-research-institute-small.jpg" width="675" height="900" alt="Nikhil in front of a long brick building with white columns and a lawn" style="object-position:45% 50%" loading="lazy"><span>Forest Research Institute, Dehradun</span></a>
+      <a href="gallery/garden.jpg"><img src="gallery/garden-small.jpg" width="675" height="900" alt="Nikhil leaning on a stone urn in a garden" style="object-position:45% 55%" loading="lazy"><span>In a garden</span></a>
+    </div>
+  </div>
+  <div class="group">
+    <h3 class="kind">Sport</h3>
+    <p>On the ground, on the ice and on the wall.</p>
+    <div class="mosaic n3">
+      <a href="gallery/golf.jpg"><img src="gallery/golf-small.jpg" width="675" height="900" alt="A golfer in mid-swing at a driving range" style="object-position:50% 60%" loading="lazy"><span>Golf practice</span></a>
+      <a href="gallery/climbing-wall.jpg"><img src="gallery/climbing-wall-small.jpg" width="675" height="900" alt="A tall indoor climbing wall seen from below" style="object-position:50% 60%" loading="lazy"><span>The climbing wall</span></a>
+      <a href="gallery/ice-rink.jpg"><img src="gallery/ice-rink-small.jpg" width="675" height="900" alt="An indoor ice rink with a few skaters" style="object-position:50% 50%" loading="lazy"><span>The ice rink</span></a>
+    </div>
+  </div>
+  <div class="group">
+    <h3 class="kind">Food</h3>
+    <p>Two desserts worth a photo.</p>
+    <div class="mosaic n2">
+      <a href="gallery/fruit-dessert.jpg"><img src="gallery/fruit-dessert-small.jpg" width="675" height="900" alt="A plate of banana, mango and dragon fruit over chocolate" style="object-position:50% 60%" loading="lazy"><span>Fruit and chocolate</span></a>
+      <a href="gallery/cookie-dough.jpg"><img src="gallery/cookie-dough-small.jpg" width="675" height="900" alt="A bowl of cookie dough and brownie pieces with a wooden spoon" style="object-position:50% 50%" loading="lazy"><span>Cookie dough and brownie</span></a>
+    </div>
   </div>
 </section>
 </main>
+
+<dialog id="viewer" aria-label="Photo">
+  <button type="button" class="close" aria-label="Close">×</button>
+  <button type="button" class="prev" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="next-photo" aria-label="Next photo">›</button>
+</dialog>
 
 <a id="up" href="#top" aria-label="Back to top"><svg><use href="#i-up"/></svg></a>
 
