@@ -4,138 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Yadav</title>
-<meta name="claude:search" content="Personal academic website for Nikhil Yadav, with a side menu and sections for about, skills, education, publications, projects, experience and contact. The first screen shows a genetic algorithm improving a six-machine job shop schedule live as a Gantt chart. Deep blue and white with coral accents. Also known as a student portfolio, homepage or online CV.">
+<meta name="claude:search" content="Personal academic website for Nikhil Yadav. A grey side menu, an opening card over a moving network of dots, then sections for about, skills, projects, education, publications and experience. White with blue accents. Also known as a student portfolio, homepage or online CV.">
 <meta name="description" content="Nikhil Yadav: mathematics, research and projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<aside>
-  <a class="name" href="#top">Nikhil Yadav</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 4 1 9l11 5 9-4.1V16h2V9z"/><path d="M5 12.6V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.4l-7 3.2z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M10 3h4v8h4l-6 6-6-6h4z"/><path d="M4 18h16v3H4z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 5 7 6 7-6M5 13l7 6 7-6" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 3 4 12h5v9h6v-9h5z"/></symbol>
+</svg>
+
+<button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="side"><span></span><span></span></button>
+
+<aside id="side">
+  <img class="photo" src="photo.jpg" width="150" height="150" alt="Nikhil Yadav">
   <nav aria-label="Main">
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
     <a href="#education">Education</a>
     <a href="#publications">Publications</a>
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
+    <a href="#experiences">Experiences</a>
   </nav>
+  <p class="social"><a href="https://github.com/nikhilyadav-math" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></p>
+  <p class="copy">© 2026 <a href="#top">Nikhil Yadav</a></p>
 </aside>
 
-<main id="top">
-<header class="hero">
-  <div class="intro">
-    <div>
-      <h1>Nikhil Yadav</h1>
-      <p class="tagline">Mathematics, data analysis and optimisation</p>
-    </div>
-    <div>
-      <ul class="tags"><li>Mathematics</li><li>Data analysis</li><li>Optimisation</li></ul>
-    </div>
+<header id="top">
+  <canvas id="network" aria-hidden="true"></canvas>
+  <div class="card">
+    <img class="photo round" src="photo.jpg" width="120" height="120" alt="Nikhil Yadav">
+    <h1>Nikhil Yadav</h1>
+    <p class="role">Mathematics | Data Analysis &amp; Optimisation</p>
+    <p class="badges"><span>#Mathematics</span> <span>#Data-Analysis</span> <span>#Optimisation</span></p>
+    <p class="contact"><svg><use href="#i-github"/></svg> <a href="https://github.com/nikhilyadav-math">github.com/nikhilyadav-math</a></p>
+    <a class="button" href="Nikhil-Yadav-CV.pdf">Download CV <svg><use href="#i-download"/></svg></a>
+    <a class="next" href="#about" aria-label="Go to About"><svg><use href="#i-down"/></svg></a>
   </div>
-  <figure>
-    <div class="readout">
-      <p><b id="span">–</b> time units to finish all jobs</p>
-      <p><b id="gen">0</b> generations</p>
-      <button id="again" type="button">Run again</button>
-    </div>
-    <div id="gantt" role="img" aria-label="Schedule of six jobs on six machines, improving as the genetic algorithm runs"></div>
-    <figcaption>A demonstration of something I am reading about: a genetic algorithm, running in your browser. The code was written with Claude, an AI assistant. Each row is a machine and each colour is a job. The problem is FT06, a standard test case from 1963 whose best possible answer is 55.</figcaption>
-  </figure>
 </header>
 
+<main>
 <section id="about">
-  <h2>About</h2>
-  <p class="lead">I studied mathematics at Acharya Narendra Dev College, University of Delhi. I am a co-author of a published paper on land use and air quality in Delhi. I am now reading about genetic algorithms and how they are used to solve scheduling problems.</p>
-  <div class="cols">
-    <div><h3>Data analysis</h3><p>Using correlation and regression to study real data.</p></div>
-    <div><h3>Genetic algorithms</h3><p>Improving a group of solutions by selection, crossover and mutation.</p></div>
-    <div><h3>Scheduling</h3><p>Deciding which job runs on which machine, and when.</p></div>
-  </div>
+  <h2>Who Am I?</h2>
+  <p class="text">I studied mathematics at Acharya Narendra Dev College, <a href="https://www.du.ac.in/">University of Delhi</a>. I am a co-author of a published paper on land use and air quality in Delhi, which uses correlation and regression to study three decades of data. I am now reading about genetic algorithms and how they are used to solve scheduling problems.</p>
 </section>
 
-<section id="skills" class="tint">
-  <h2>Skills</h2>
-  <div class="cols">
-    <div><h3>Programming</h3><p>Python, C++</p></div>
-    <div><h3>App development</h3><p>Flutter</p></div>
-  </div>
-  <h3>Courses and workshops</h3>
-  <ul>
-    <li>Introduction to data science, Simplilearn</li>
-    <li>Blockchain developer course, Simplilearn</li>
-    <li>Python and databases course</li>
-    <li>Two-day hands-on AWS workshop</li>
-  </ul>
-</section>
-
-<section id="education">
-  <h2>Education</h2>
-  <article class="entry">
-    <p class="when">2023–2026</p>
+<section id="skills">
+  <h2>My Skills</h2>
+  <p class="line">Using mathematics and programming to study real data.</p>
+  <p class="now"><i></i>Now reading about genetic algorithms and scheduling</p>
+  <hr>
+  <div class="columns">
     <div>
-      <h3>BSc (Hons) Mathematics</h3>
-      <p>Acharya Narendra Dev College, University of Delhi</p>
+      <p class="label"><i></i>Mathematics, data and code</p>
+      <div class="box">
+        <h3>Mathematics &amp; data</h3>
+        <p>An honours degree in mathematics, and research on land use and pollution data.</p>
+        <p class="pills"><span class="dot">Correlation &amp; regression</span></p>
+      </div>
+      <div class="box">
+        <h3>Programming</h3>
+        <p class="chips"><span>Python</span> <span>C++</span> <span>Flutter</span></p>
+      </div>
     </div>
-  </article>
-  <article class="entry">
-    <p class="when">2021–2022</p>
     <div>
-      <h3>Class 12, physics, chemistry and mathematics</h3>
-      <p>St. Xavier’s School</p>
+      <p class="label"><i></i>Training &amp; other skills</p>
+      <div class="box">
+        <h3>Courses &amp; workshops</h3>
+        <p class="pills"><span class="dot">Introduction to data science, Simplilearn</span> <span class="dot">Python and databases</span> <span>Blockchain developer, Simplilearn</span> <span>AWS workshop, two days</span></p>
+      </div>
+      <div class="box">
+        <h3>Other skills</h3>
+        <p class="chips"><span>Research</span> <span>Marketing</span> <span>Management</span></p>
+      </div>
     </div>
-  </article>
-</section>
-
-<section id="publications" class="tint">
-  <h2>Publications</h2>
-  <details open>
-    <summary>A Mathematical Model for Sustainable Urban Planning</summary>
-    <p>Sarita Agarwal, Shivam Gupta, Ramashish Kumar, Vaibhav Kumar, <b>Nikhil Yadav</b>. <cite>Architecture Image Studies</cite> 6(4), 544–553, December 2025.</p>
-    <p>The study combines satellite land cover data for Delhi with yearly pollution records from 1991 to 2021. It uses correlation and regression to estimate how each type of land use relates to PM2.5 levels.</p>
-    <p><a href="https://journals.ap2.pt/index.php/ais/article/view/651">Read the paper</a></p>
-  </details>
+  </div>
+  <hr>
 </section>
 
 <section id="projects">
   <h2>Projects</h2>
-  <div class="cols">
-    <div>
-      <h3>Quiz app</h3>
-      <p>A quiz application built with Flutter.</p>
-    </div>
+  <div class="project">
+    <h3>Quiz app</h3>
+    <p>A quiz application built with Flutter.</p>
+    <p class="tech"><span>Flutter</span></p>
   </div>
 </section>
 
-<section id="experience" class="tint">
-  <h2>Experience</h2>
-  <article class="entry">
-    <p class="when">2025</p>
-    <div>
-      <h3>Research intern</h3>
-      <p>Acharya Narendra Dev College, University of Delhi</p>
-      <p>Worked on the urban planning paper listed under Publications.</p>
-    </div>
-  </article>
-  <article class="entry">
-    <p class="when">2024</p>
-    <div>
-      <h3>Marketing intern</h3>
-      <p>The Wordings Publication House</p>
-      <p>Ten-day internship at the World Book Fair, Pragati Maidan, New Delhi.</p>
-    </div>
-  </article>
+<section id="education">
+  <h2>Education</h2>
+  <ol class="timeline">
+    <li>
+      <svg class="cap"><use href="#i-cap"/></svg>
+      <details>
+        <summary><b>BSc (Hons) in Mathematics</b> <span>(2023–2026)</span><small>Acharya Narendra Dev College, University of Delhi, India</small></summary>
+        <p>Worked as a research intern at the college in 2025 and co-authored <a href="#publications">a published paper</a>.</p>
+      </details>
+    </li>
+    <li>
+      <svg class="cap"><use href="#i-cap"/></svg>
+      <details>
+        <summary><b>Class 12</b> <span>(2021–2022)</span><small>St. Xavier’s School</small></summary>
+        <p>Physics, chemistry and mathematics.</p>
+      </details>
+    </li>
+  </ol>
 </section>
 
-<footer id="contact" class="hero">
-  <h2>Contact</h2>
-  <p><a href="https://github.com/nikhilyadav-math">github.com/nikhilyadav-math</a></p>
-</footer>
+<section id="publications">
+  <h2>Publications</h2>
+  <details class="paper">
+    <summary>A Mathematical Model for Sustainable Urban Planning</summary>
+    <div>
+      <p>Sarita Agarwal, Shivam Gupta, Ramashish Kumar, Vaibhav Kumar and <b>Nikhil Yadav</b>. “A Mathematical Model for Sustainable Urban Planning.” <cite>Architecture Image Studies</cite> 6(4), 544–553, 2025. <a href="https://journals.ap2.pt/index.php/ais/article/view/651">Read the paper</a></p>
+      <p>The study combines satellite land cover data for Delhi with yearly pollution records from 1991 to 2021, and estimates how each type of land use relates to PM2.5 levels.</p>
+    </div>
+  </details>
+</section>
+
+<section id="experiences">
+  <p class="over">Experiences</p>
+  <h2 class="sub">Research</h2>
+  <h3 class="kind">Internship</h3>
+  <div class="job"><p><b>Research intern</b> (2025) - Acharya Narendra Dev College, University of Delhi</p><p>Worked on the paper “A Mathematical Model for Sustainable Urban Planning”.</p></div>
+  <h2 class="sub">Work</h2>
+  <h3 class="kind">Internship</h3>
+  <div class="job"><p><b>Marketing intern</b> (2024) - The Wordings Publication House</p><p>Ten-day internship at the World Book Fair, Pragati Maidan, New Delhi.</p></div>
+</section>
 </main>
 
-<script src="ga.js"></script>
+<a id="up" href="#top" aria-label="Back to top"><svg><use href="#i-up"/></svg></a>
+
+<script src="site.js"></script>
 </body>
 </html>
