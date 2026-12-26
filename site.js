@@ -10,7 +10,7 @@ side.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false);
 document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
 // Mark the section being read, and show the "back to top" button
-const links = [...document.querySelectorAll("nav a")];
+const links = [...document.querySelectorAll("nav a:not([hidden])")];
 const sections = links.map(a => document.querySelector(a.getAttribute("href")));
 function onScroll() {
   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
@@ -23,11 +23,28 @@ function onScroll() {
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+// Slide each block in the first time it is reached
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+if (!still.matches) {
+  const arrive = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.remove("wait");
+      arrive.unobserve(e.target);
+    }
+  }, { rootMargin: "0px 60px -8% 60px" });
+  for (const block of document.querySelectorAll("section > :not(h2):not(hr), .columns > div")) {
+    if (block.matches(".columns") || block.getBoundingClientRect().top < innerHeight) continue;
+    block.classList.add("slide", "wait");
+    if (block.matches(".columns > div:last-child")) block.classList.add("right");
+    arrive.observe(block);
+  }
+}
+
 // Moving network of dots behind the opening card
 const canvas = document.getElementById("network");
 const pen = canvas.getContext("2d");
 const LINK = 150; // dots closer than this are joined by a line
-const still = matchMedia("(prefers-reduced-motion: reduce)");
 let width, height, dots = [], visible = true;
 
 function resize() {
