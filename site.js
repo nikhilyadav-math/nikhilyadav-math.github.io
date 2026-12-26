@@ -110,13 +110,13 @@ function show(i) {
   big.src = set[at].href;
   big.alt = small.alt;
   viewer.querySelector("figcaption").textContent =
-    `${set[at].textContent.trim()} (${at + 1} of ${set.length})`;
+    `${set[at].parentElement.querySelector("figcaption").textContent} (${at + 1} of ${set.length})`;
 }
 document.getElementById("gallery").addEventListener("click", e => {
-  const link = e.target.closest(".mosaic a");
+  const link = e.target.closest(".photos a");
   if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
-  set = [...link.parentElement.children];
+  set = [...link.closest(".photos").querySelectorAll("a")];
   show(set.indexOf(link));
   viewer.showModal();
 });
